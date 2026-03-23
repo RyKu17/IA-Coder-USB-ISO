@@ -1,0 +1,39 @@
+{
+    "name": "IA Coder USB ISO Builder",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+    "features": {
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {
+            "version": "latest",
+            "enableNonRootDocker": true
+        },
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": false,
+            "configureZshAsDefaultShell": false,
+            "installOhMyZsh": false,
+            "upgradePackages": true
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/setup.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-azuretools.vscode-docker",
+                "ms-python.python",
+                "eamodio.gitlens"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+    "forwardPorts": [3000, 8443, 8888, 8889, 9443, 11434],
+    "portsAttributes": {
+        "3000": { "label": "Open WebUI", "onAutoForward": "openBrowser" },
+        "8443": { "label": "VS Code Server", "onAutoForward": "openBrowser" },
+        "8888": { "label": "File Browser", "onAutoForward": "silent" },
+        "8889": { "label": "Project Preview", "onAutoForward": "silent" },
+        "9443": { "label": "Portainer", "onAutoForward": "silent" },
+        "11434": { "label": "Ollama API", "onAutoForward": "silent" }
+    },
+    "remoteUser": "vscode"
+}
